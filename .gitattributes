@@ -1,0 +1,9 @@
+* text=auto
+*.c text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+Makefile text eol=lf
+*.txt text eol=lf
+# Preserve the uploaded historical source byte for byte.
+"儲存學生資料.c" -text

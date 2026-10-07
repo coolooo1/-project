@@ -1,0 +1,29 @@
+name: C build and tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile with strict warnings
+        run: |
+          mkdir -p build
+          gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 src/student_manager.c -o build/student_manager
+      - name: Test CLI behavior
+        run: python3 tests/test_cli.py
+      - name: Compile with address and undefined behavior sanitizers
+        run: gcc -std=c11 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie src/student_manager.c -o build/student_manager_sanitized
+      - name: Test memory safety and undefined behavior
+        env:
+          STUDENT_MANAGER_BIN: build/student_manager_sanitized
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
+        run: python3 tests/test_cli.py
