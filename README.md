@@ -1,6 +1,6 @@
-# 學生資料管理系統｜Student Records Manager
+# 學生資料存取
 
-[![C build and tests](https://github.com/coolooo1/-project/actions/workflows/ci.yml/badge.svg)](https://github.com/coolooo1/-project/actions/workflows/ci.yml)
+[![C build and tests](https://github.com/coolooo1/student-data-access/actions/workflows/ci.yml/badge.svg)](https://github.com/coolooo1/student-data-access/actions/workflows/ci.yml)
 
 使用 **C11 與單向鏈結串列** 製作的終端機程式，可新增學生、刪除學生、修改成績及列印資料。適合練習結構體、指標、動態記憶體、鏈結串列與輸入驗證。
 
@@ -25,7 +25,7 @@
 下載專案：
 
 ```sh
-git clone https://github.com/coolooo1/-project.git student-records
+git clone https://github.com/coolooo1/student-data-access.git student-records
 cd student-records
 ```
 
@@ -131,7 +131,7 @@ python3 tests/test_cli.py
 
 Windows 使用 `python tests/test_cli.py`。測試涵蓋新增、修改、刪除串列不同位置、重複代號、缺少資料、非法整數、成績邊界、姓名長度、EOF、CRLF 及重新執行後資料清空。可用環境變數 `STUDENT_MANAGER_BIN` 指定其他執行檔。
 
-[GitHub Actions](https://github.com/coolooo1/-project/actions) 會在 push、pull request 或手動觸發時，以 GCC 的嚴格警告設定編譯，執行測試，再用 AddressSanitizer / UndefinedBehaviorSanitizer 執行同一組測試。設定依據：[GitHub 工作流程語法](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)與 [GCC 檢測選項](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)。
+[GitHub Actions](https://github.com/coolooo1/student-data-access/actions) 會在 push、pull request 或手動觸發時，以 GCC 的嚴格警告設定編譯，執行測試，再用 AddressSanitizer / UndefinedBehaviorSanitizer 執行同一組測試。設定依據：[GitHub 工作流程語法](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)與 [GCC 檢測選項](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)。
 
 ## 延伸閱讀與參與
 
@@ -139,7 +139,7 @@ Windows 使用 `python tests/test_cli.py`。測試涵蓋新增、修改、刪除
 - [完整使用指南與常見問題](docs/USAGE.md)
 - [貢獻指南](CONTRIBUTING.md)
 - [版本變更紀錄](CHANGELOG.md)
-- [回報問題或提出建議](https://github.com/coolooo1/-project/issues)
+- [回報問題或提出建議](https://github.com/coolooo1/student-data-access/issues)
 
 ## 授權
 
